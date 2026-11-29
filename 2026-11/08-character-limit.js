@@ -1,5 +1,11 @@
 function canPost(message) {
-  return message;
+  if (message.length <= 40) {
+    return "short post";
+  } else if (message.length <= 80) {
+    return "long post";
+  } else {
+    return "invalid post";
+  }
 }
 
 console.log(canPost("Hello world")); // should return "short post".
