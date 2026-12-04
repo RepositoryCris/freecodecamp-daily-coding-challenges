@@ -1,5 +1,13 @@
 function convertListItem(markdown) {
-  return markdown;
+  const regularExpression = /^\s*\d+\.\s+(.+)$/;
+  const match = markdown.match(regularExpression);
+
+  if (match) {
+    const text = match[1]; // captured group
+    return `<li>${text}</li>`;
+  } else {
+    return "Invalid format";
+  }
 }
 
 console.log(convertListItem("1. My item")); // should return "<li>My item</li>".
