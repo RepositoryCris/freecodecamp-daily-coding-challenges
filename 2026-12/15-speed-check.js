@@ -1,5 +1,8 @@
 function speedCheck(speedMph, speedLimitKph) {
-  return speedMph;
+  const speedKph = speedMph * 1.60934;
+  if (speedKph <= speedLimitKph) return "Not Speeding";
+  if (speedKph <= speedLimitKph + 5) return "Warning";
+  return "Ticket";
 }
 
 console.log(speedCheck(30, 70)); // should return "Not Speeding".
