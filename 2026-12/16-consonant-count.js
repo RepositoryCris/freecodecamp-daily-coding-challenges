@@ -1,5 +1,15 @@
 function hasConsonantCount(text, target) {
-  return text;
+  let counter = 0;
+
+  const rule = /[bcdfghjklmnpqrstvwxyz]/i;
+
+  for (let letter of text) {
+    if (rule.test(letter)) {
+      counter += 1;
+    }
+  }
+
+  return counter === target ? true : false;
 }
 
 console.log(hasConsonantCount("helloworld", 7)); // should return true.
