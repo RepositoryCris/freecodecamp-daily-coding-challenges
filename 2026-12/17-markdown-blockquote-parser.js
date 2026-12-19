@@ -1,5 +1,8 @@
 function parseBlockquote(markdown) {
-  return markdown;
+  const rule = /^\s*>\s+(.+)$/;
+  const match = markdown.match(rule);
+  if (!match) return null;
+  return `<blockquote>${match[1]}</blockquote>`;
 }
 
 console.log(parseBlockquote("> This is a quote")); // should return "<blockquote>This is a quote</blockquote>".
