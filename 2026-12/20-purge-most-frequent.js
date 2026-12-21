@@ -1,23 +1,24 @@
 function purgeMostFrequent(arr) {
-  const counter = 0;
-  const mostFrequent = null;
+  // 1. Count frequencies
   const frequencyMap = new Map();
-
   for (let i = 0; i < arr.length; i++) {
-    if (frequencyMap.has(arr[i])) {
-      frequencyMap.set(arr[i], frequencyMap.get(arr[i]) + 1);
-    } else {
-      frequencyMap.set(arr[i], 1);
-    }
+    frequencyMap.set(arr[i], (frequencyMap.get(arr[i]) || 0) + 1);
   }
 
-  console.log(frequencyMap);
+  // 2. Find the max frequency
+  let maxValue = -Infinity;
+  for (const value of frequencyMap.values()) {
+    if (value > maxValue) maxValue = value;
+  }
 
+  // 3. Collect all keys tied at max
+  const toRemove = new Set();
   for (const [key, value] of frequencyMap) {
-    console.log(key, value);
+    if (value === maxValue) toRemove.add(key);
   }
 
-  return "---------";
+  // 4. Filter the original array, preserving order and duplicates
+  return arr.filter((item) => !toRemove.has(item));
 }
 
 console.log(purgeMostFrequent([1, 2, 2, 3])); // should return [1, 3].
