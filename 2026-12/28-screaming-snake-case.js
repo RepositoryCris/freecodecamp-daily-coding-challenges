@@ -1,8 +1,11 @@
 function toScreamingSnakeCase(variableName) {
-  return variableName;
+  return variableName
+    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1_$2")
+    .replace(/[-_]+/g, "_")
+    .toUpperCase()
+    .replace(/^_+|_+$/g, "");
 }
-
-//do steps
 
 console.log(toScreamingSnakeCase("userEmail")); // should return "USER_EMAIL".
 console.log(toScreamingSnakeCase("UserPassword")); // should return "USER_PASSWORD".
