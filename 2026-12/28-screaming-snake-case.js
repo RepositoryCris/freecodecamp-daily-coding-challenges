@@ -2,6 +2,8 @@ function toScreamingSnakeCase(variableName) {
   return variableName;
 }
 
+//do steps
+
 console.log(toScreamingSnakeCase("userEmail")); // should return "USER_EMAIL".
 console.log(toScreamingSnakeCase("UserPassword")); // should return "USER_PASSWORD".
 console.log(toScreamingSnakeCase("user_id")); // should return "USER_ID".
